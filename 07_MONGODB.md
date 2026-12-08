@@ -51,7 +51,7 @@ db.users.updateOne(
   { name: "Gautam" },
   {
     $set: {
-      age: 26
+      name: "Anchal"
     }
   }
 );
@@ -1061,9 +1061,7 @@ Here, `expiresAt` must contain a BSON `Date`.
 
 ### 10.9 Covered Queries
 
-A **covered query** is a query where the index contains all the fields needed to find matching documents and return the results.
-
-MongoDB can answer the query directly from the index without fetching the full documents.
+"A covered query is a query where all the required fields are available in an index, so MongoDB can return results directly from the index without fetching documents from the collection.
 
 **Benefits:**
 - Less disk reading
@@ -1112,7 +1110,7 @@ MongoDB's query planner chooses an execution plan based on the query and availab
 | `gender` | Usually low |
 | `email` | Usually high |
 
-High-cardinality fields can be useful for indexing, but the best choice depends on the query pattern and data distribution.
+### Notes -  High-cardinality fields can be useful for indexing, but the best choice depends on the query pattern and data distribution.
 
 ---
 
@@ -1560,6 +1558,7 @@ Read preferences control which replica-set members can serve read operations.
 - `nearest` — Reads from an eligible member with suitable network latency.
 
 **Benefits of secondary reads:**
+**Read amd write operation our requirement pr depend karta hai jaise critical operation jseki payemnt me hame read primary se karna chahiye write secondary se and ecommercee application me lakho user product browse krte hain product list reads secondary se karwa skte hian**
 - Can reduce read load on the primary.
 - Can help distribute read traffic.
 
@@ -1903,31 +1902,70 @@ Either all operations succeed, or the transaction is rolled back.
 ### 14.1 ACID Properties
 
 Every transaction aims to maintain the ACID properties.
+# ACID Properties in Database Transactions
 
-**A — Atomicity**
+Every database transaction aims to maintain the **ACID properties** to ensure data reliability and consistency.
 
-All operations succeed together, or none of their changes are committed.
+Let's understand ACID with a simple money transfer example.
 
-**Example:** If adding ₹500 to Rahul's account fails, the deduction from Manas's account is rolled back.
+### Example: Money Transfer
 
-**C — Consistency**
+Imagine:
 
-A transaction takes the database from one valid state to another, preserving defined rules and constraints.
+- Rahul has ₹2,000.
+- Manas has ₹1,000.
+- Rahul transfers ₹500 to Manas.
 
-**Example:** The total money across both accounts remains unchanged during a ₹500 transfer.
+**After the transaction:**
 
-**I — Isolation**
+- Rahul = ₹1,500
+- Manas = ₹1,500
+- Total = ₹3,000
 
-Concurrent transactions should not interfere in ways that violate transaction isolation guarantees.
+---
 
-**Example:** Two users transferring money simultaneously should not cause incorrect account balances.
+## 1. A — Atomicity (All or Nothing)
 
-**D — Durability**
+**Definition:** Either all operations in a transaction succeed, or none of them are committed.
 
-Once a transaction is successfully committed, its changes are persisted according to MongoDB's write concern and durability guarantees.
+**Example:**
 
-**Example:** A committed transfer should survive a server restart when the required durability settings are used.
+1. ₹500 is deducted from Rahul's account.
+2. ₹500 is added to Manas's account.
 
+Suppose ₹500 is deducted from Rahul, but adding money to Manas fails.
+
+**What happens?**
+
+- The database performs a `ROLLBACK`.
+- Rahul's deducted ₹500 is returned.
+- Rahul's balance becomes ₹2,000 again.
+
+**Remember:** All operations succeed or all operations fail.
+
+---
+
+## 2. C — Consistency (Rules Must Be Maintained)
+
+**Definition:** A transaction takes the database from one valid state to another while maintaining defined rules and constraints.
+
+**Example:**
+
+Before the transaction:
+
+- Rahul = ₹2,000
+- Manas = ₹1,000
+- Total = ₹3,000
+
+After transferring ₹500:
+
+- Rahul = ₹1,500
+- Manas = ₹1,500
+- Total = ₹3,000
+
+The total money remains unchanged.
+
+The database must maintain its
 ---
 
 ### 14.2 Transaction Flow
@@ -2027,29 +2065,43 @@ For local development, you can configure a **single-node replica set** to practi
 ## 15. Write Concern in MongoDB
 
 ### What Is Write Concern?
+## 1. Write Concern क्या है?
 
-Suppose we have a MongoDB replica set and our application inserts a document.
+**Definition:** Write Concern यह तय करता है कि MongoDB किसी Write Operation को Successful मानने से पहले कितने Replica Set Members से Acknowledgment (Confirmation) लेगा।
 
-When should MongoDB report that the write was successful?
+**आसान भाषा में:** जब हम MongoDB में कोई Data Insert या Update करते हैं, तो कितने Database Servers से Confirmation मिलने के बाद Application को Success Response मिलेगा, यही Write Concern तय करता है।
 
-1. When the primary acknowledges the write.
-2. When the primary and one or more secondary members acknowledge it.
-3. When a majority of voting members acknowledge it.
-4. When the write is recorded in the journal.
+## 2. Write Concern की जरूरत क्यों पड़ती है?
 
-MongoDB lets us control this behavior using **Write Concern**.
+मान लो हमारी Website पर किसी Customer ने Order Place किया।
 
-**Definition:** Write Concern determines the level of acknowledgment MongoDB requires before considering a write operation successful.
+हमारे MongoDB Replica Set में 3 Members हैं:
 
-In simple words, it controls how much confirmation MongoDB waits for before returning a write result.
+- Primary
+- Secondary 1
+- Secondary 2
 
-### 15.1 Why Do We Need Write Concern?
+अब Primary में Order Save हो गया, लेकिन Secondary में अभी Data Replicate (Copy) नहीं हुआ।
 
-Imagine the primary saves a document but crashes before the secondaries replicate it.
+अगर इसी समय Primary Crash हो गया, तो Failover के बाद वह Order खो सकता है।
 
-With `w: 1`, the primary can acknowledge the write before any secondary has copied it. If the primary fails before replication, that write may be lost after failover.
+**इसलिए Write Concern का उपयोग करते हैं, ताकि हम तय कर सकें कि Write Operation को Successful मानने से पहले कितने Members से Confirmation लेना है।**
 
-Using `w: "majority"` helps reduce this risk by waiting for acknowledgment from a majority of voting members.
+## 3. Write Concern के प्रकार (Types)
+
+### 1. `w: 1` – केवल Primary
+
+- Data Primary में Save होता है।
+- Primary Acknowledgment (Confirmation) देता है।
+- Application को Success Response मिल जाता है।
+- Success मिलने से पहले Secondary में Data Replicate होना जरूरी नहीं है।
+
+**Disadvantage:** अगर Data Secondary में Replicate होने से पहले Primary Crash हो जाता है, तो Acknowledged Data खो सकता है।
+
+### 2. `w: 2` – कोई भी दो Members
+
+- Data Primary में Write होता है।
+
 
 ### 15.2 Types of Write Concern
 
