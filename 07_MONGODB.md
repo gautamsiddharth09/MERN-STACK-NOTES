@@ -4,6 +4,8 @@
 
 ### terminal command
  - mongosh
+ - show dbs
+ - show collections
  - use latest_db -> db created with name of latest_db
  - create new collection in db
  - db.students
@@ -13,40 +15,80 @@
 
 # MongoDB CRUD Operations
 
-**CRUD** stands for **Create, Read, Update, and Delete**—the four basic operations used to manage data in a database[cite: 1, 2, 3, 4].
+**CRUD** stands for **Create, Read, Update, and Delete**—the four basic operations used to manage data in a database
 
 ---
 
 ## 1. Create (`C`)
-Used to insert new documents into a collection[cite: 1].
+Used to insert new documents into a collection
 
-* `insertOne(data, options)` — Inserts a single document into the collection[cite: 1].
-* `insertMany(data, options)` — Inserts an array of multiple documents into the collection[cite: 1].
+* `insertOne(data, options)` — Inserts a single document into the collection
+* `insertMany(data, options)` — Inserts an array of multiple documents into the collection
 
 ---
 
 ## 2. Read (`R`)
-Used to retrieve documents from a collection based on a query filter[cite: 2].
+Used to retrieve documents from a collection based on a query filter
 
-* `find(filter, options)` — Retrieves all documents that match the specified filter (returns a cursor)[cite: 2].
-* `findOne(filter, options)` — Retrieves only the first document that matches the specified filter[cite: 2].
+* `find(filter, options)` — Retrieves all documents that match the specified filter (returns a cursor)
+* `findOne(filter, options)` — Retrieves only the first document that matches the specified filter
 
 ---
 
 ## 3. Update (`U`)
-Used to modify existing documents in a collection[cite: 3].
+Used to modify existing documents in a collection
 
-* `updateOne(filter, data, options)` — Updates the first document that matches the filter[cite: 3].
-* `updateMany(filter, data, options)` — Updates all documents that match the filter[cite: 3].
-* `replaceOne(filter, data, options)` — Replaces the entire content of the first matching document with new data *(Note: spelled `relaceOne` in the slide)*[cite: 3].
+* `updateOne(filter, data, options)` — Updates the first document that matches the filter
+* `updateMany(filter, data, options)` — Updates all documents that match the filter
+* `replaceOne(filter, data, options)` — Replaces the entire content of the first matching document with new data *(Note: spelled `relaceOne` in the slide)
+
+`updateOne()` updates the first document that matches the specified filter.
+
+### Example
+
+```javascript
+db.users.updateOne(
+  { name: "Gautam" },
+  {
+    $set: {
+      age: 26
+    }
+  }
+);
+```
+
+**Explanation:**
+- `db.users` – Selects the users collection.
+- `updateOne()` – Updates only the first matching document.
+- `{ name: "Gautam" }` – Filter condition to find the user.
+- `$set` – Updates the specified field.
+- `age: 26` – Changes the user's age to 26.
 
 ---
 
-## 4. Delete (`D`)
-Used to remove documents from a collection[cite: 4].
+## 2. updateMany()
 
-* `deleteOne(filter, options)` — Deletes the first document that matches the filter[cite: 4].
-* `deleteMany(filter, options)` — Deletes all documents that match the filter[cite: 4]
+`updateMany()` updates all documents that match the specified filter.
+
+### Example
+
+```javascript
+db.users.updateMany(
+  { city: "Patna" },
+  {
+    $set: {
+      status: "active"
+    }
+  }
+);
+```
+
+
+## 4. Delete (`D`)
+Used to remove documents from a collection
+
+* `deleteOne(filter, options)` — Deletes the first document that matches the filter
+* `deleteMany(filter, options)` — Deletes all documents that match the filter
 
 ## "Binary JSON"
 BSON's binary structure encodes type and length information, which allows it to be traversed much more quickly compared to JSON.
@@ -431,7 +473,10 @@ db.users.find()
 
 ## 3. Cursor in Mongoose
 
-In MERN applications, we commonly use Mongoose to interact with MongoDB.
+In MERN applications, we commonly use Mongoose to interact with MongoDB. find method krne se mongo db shell  cursor return karta hai yani pointer retirn karta hai jo array aata hai usko iterate kar skte hain,  aur ye data par iterate karta hai ,mongo shell cursor ki help se  ek bar me pura data nahi deta hai ye chunk me deta hai 
+- db.students.find().forEach((x) => {})
+- db.students.find().limilt(2)
+- db.students.find().toArray() - find cursor return karega n toArray lagane se pura data returen karega
 
 Assume the `User` collection contains:
 
