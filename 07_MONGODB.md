@@ -1,6 +1,55 @@
 # MongoDB Notes
 
 ### MongoDB is a NoSQL, document-oriented database that stores data in flexible, JSON-like documents called BSON. Unlike relational databases such as MySQL, MongoDB does not require a fixed table structure or predefined schema. It stores data in collections and documents, making it flexible, scalable, and suitable for modern applications.
+
+### terminal command
+ - mongosh
+ - use latest_db -> db created with name of latest_db
+ - create new collection in db
+ - db.students
+ - insert document in collestion
+ - db.students.insertOne({"name": "gautam"})
+ -  db.studensts.find() 
+
+# MongoDB CRUD Operations
+
+**CRUD** stands for **Create, Read, Update, and Delete**—the four basic operations used to manage data in a database[cite: 1, 2, 3, 4].
+
+---
+
+## 1. Create (`C`)
+Used to insert new documents into a collection[cite: 1].
+
+* `insertOne(data, options)` — Inserts a single document into the collection[cite: 1].
+* `insertMany(data, options)` — Inserts an array of multiple documents into the collection[cite: 1].
+
+---
+
+## 2. Read (`R`)
+Used to retrieve documents from a collection based on a query filter[cite: 2].
+
+* `find(filter, options)` — Retrieves all documents that match the specified filter (returns a cursor)[cite: 2].
+* `findOne(filter, options)` — Retrieves only the first document that matches the specified filter[cite: 2].
+
+---
+
+## 3. Update (`U`)
+Used to modify existing documents in a collection[cite: 3].
+
+* `updateOne(filter, data, options)` — Updates the first document that matches the filter[cite: 3].
+* `updateMany(filter, data, options)` — Updates all documents that match the filter[cite: 3].
+* `replaceOne(filter, data, options)` — Replaces the entire content of the first matching document with new data *(Note: spelled `relaceOne` in the slide)*[cite: 3].
+
+---
+
+## 4. Delete (`D`)
+Used to remove documents from a collection[cite: 4].
+
+* `deleteOne(filter, options)` — Deletes the first document that matches the filter[cite: 4].
+* `deleteMany(filter, options)` — Deletes all documents that match the filter[cite: 4]
+
+## "Binary JSON"
+BSON's binary structure encodes type and length information, which allows it to be traversed much more quickly compared to JSON.
 ## 1. The _id Field
 Every document in a MongoDB collection has a unique _id.
 - Unique ID: Two documents in the same collection cannot have the same _id.
