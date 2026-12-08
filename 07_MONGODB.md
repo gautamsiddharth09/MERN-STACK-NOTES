@@ -546,7 +546,7 @@ db.users.find()
 
 ## Interview Answer
 
-**A cursor in MongoDB is used to access and iterate through query results. MongoDB automatically provides a cursor for `find()` queries. In Mongoose, we can explicitly use `.cursor()` to process large datasets one document at a time without collecting all the results into a single array.**
+**A cursor is nothing it is a pointer to list of document. whnen we use find method it does not return all the data in one go it return in batches. MongoDB automatically provides a cursor for `find()` queries. In Mongoose, we can explicitly use `.cursor()` to process large datasets one document at a time without collecting all the results into a single array.**
 --------------------------------------------------------------------------------------------------------------------------------------------------
 # MongoDB Practice Questions
 
