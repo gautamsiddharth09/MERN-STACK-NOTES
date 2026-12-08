@@ -1,4 +1,6 @@
 # MongoDB Notes
+
+### MongoDB is a NoSQL, document-oriented database that stores data in flexible, JSON-like documents called BSON. Unlike relational databases such as MySQL, MongoDB does not require a fixed table structure or predefined schema. It stores data in collections and documents, making it flexible, scalable, and suitable for modern applications.
 ## 1. The _id Field
 Every document in a MongoDB collection has a unique _id.
 - Unique ID: Two documents in the same collection cannot have the same _id.
