@@ -48,9 +48,9 @@ Jaise:
 Generative AI is a type of artificial intelligence that creates new content—such as text, images, music, or code—by learning patterns from existing data, mimicking human creativity.
 
 <div align="center">
-  <img src="./images/ai01.png" width="250" />
-  <img src="./images/ai04.png" width="250" />
-  <img src="./images/ai03.png" width="250" />
+<img src="./images/ai01.png" alt="AI Image" width="300" />
+<img src="./images/ai04.png" alt="AI Image" width="300" />
+<img src="./images/ai03.png" alt="AI Image" width="300" />
 </div>
 
 ## Q2. What is Machine Learning (ML)?
