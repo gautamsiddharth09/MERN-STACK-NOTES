@@ -43,6 +43,10 @@ Jaise:
 
 **Real-world example:** ChatGPT, Google Assistant, AI-powered recommendation systems.
 
+## What is GenAI?
+
+Generative AI is a type of artificial intelligence that creates new content—such as text, images, music, or code—by learning patterns from existing data, mimicking human creativity.
+
 ## Q2. What is Machine Learning (ML)?
 
 Machine Learning AI ka subset hai.
