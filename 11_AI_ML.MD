@@ -46,10 +46,9 @@ Jaise:
 ## What is GenAI (foundation models) ?
 
 Generative AI is a type of artificial intelligence that creates new content—such as text, images, music, or code—by learning patterns from existing data, mimicking human creativity.
-
-![ai02](./images/ai01.png)
-![ai02](./images/ai04.png)
-![ai02](./images/ai03.png)
+<img src="./images/ai01.png" width="200" />
+<img src="./images/ai04.png" width="200" />
+<img src="./images/ai03.png" width="200" />
 
 ## Q2. What is Machine Learning (ML)?
 
